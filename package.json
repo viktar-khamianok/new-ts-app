@@ -3,10 +3,14 @@
   "version": "1.0.0",
   "description": "",
   "main": "dist/index.js",
+  "bin": {
+    "new-ts-app": "dist/new-ts-app.js"
+  },
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
     "dev": "tsx src/index.ts",
-    "build": "tsc -p .",
+    "build": "tsc -p . && npm run copy:templates",
+    "copy:templates": "cpx \"src/templates/**/*\" dist/templates --include-hidden",
     "start": "node dist/index.js",
     "lint": "eslint .",
     "prepare": "husky"
@@ -17,6 +21,7 @@
   "devDependencies": {
     "@commitlint/cli": "^19.8.1",
     "@commitlint/config-conventional": "^19.8.1",
+    "@juanm04/cpx": "^2.0.1",
     "@types/jest": "^30.0.0",
     "@types/node": "^24.3.0",
     "eslint": "^9.34.0",
@@ -32,5 +37,8 @@
     "typescript": "^5.9.2",
     "typescript-eslint": "^8.40.0"
   },
-  "type": "module"
+  "type": "module",
+  "dependencies": {
+    "commander": "^14.0.0"
+  }
 }
