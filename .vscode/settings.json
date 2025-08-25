@@ -1,4 +1,14 @@
 {
   "editor.formatOnSave": true,
-  "editor.defaultFormatter": "esbenp.prettier-vscode"
+  "editor.defaultFormatter": "esbenp.prettier-vscode",
+  "files.associations": {
+    "*.json.tpl": "json",
+    "*.cjs.tpl": "javascript",
+    "*.js.tpl": "javascript",
+    "*.ts.tpl": "typescript",
+    "*.sh.tpl": "shellscript",
+    "*.md.tpl": "markdown",
+    "*.yml.tpl": "yaml",
+    "*.yaml.tpl": "yaml"
+  }
 }
