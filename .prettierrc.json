@@ -6,5 +6,15 @@
   "plugins": ["@trivago/prettier-plugin-sort-imports"],
   "importOrder": ["^components/(.*)$", "^[./]"],
   "importOrderSeparation": true,
-  "importOrderSortSpecifiers": true
+  "importOrderSortSpecifiers": true,
+
+  "overrides": [
+    { "files": "*.json.tpl", "options": { "parser": "json" } },
+    { "files": "*.cjs.tpl", "options": { "parser": "babel" } },
+    { "files": "*.js.tpl", "options": { "parser": "babel" } },
+    { "files": "*.ts.tpl", "options": { "parser": "typescript" } },
+    { "files": "*.md.tpl", "options": { "parser": "markdown" } },
+    { "files": "*.yml.tpl", "options": { "parser": "yaml" } },
+    { "files": "*.yaml.tpl", "options": { "parser": "yaml" } }
+  ]
 }
