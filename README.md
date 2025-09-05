@@ -1,18 +1,18 @@
 # `new-ts-app`
 
-CLI-утилита для генерации минимального TypeScript-ESM проекта с опциональными инструментами.
-Проект ориентирован на **шаблонное создание приложений**, быстрый старт и настройку базовых инструментов разработки.
+CLI utility for generating a minimal TypeScript-ESM project with optional tooling.
+The project focuses on **template-based app creation**, quick start, and configuring essential development tools.
 
 ---
 
-## 📂 Структура проекта
+## 📂 Project Structure
 
 ```
 new-ts-app/
   ├─ src/
-  │   ├─ new-ts-app.ts        # основной CLI
-  │   ├─ utils.ts             # утилиты (fs, exec, prompts, pkg.json и пр.)
-  │   └─ templates/           # шаблоны конфигураций и файлов проекта
+  │   ├─ new-ts-app.ts        # main CLI
+  │   ├─ utils.ts             # utilities (fs, exec, prompts, pkg.json, etc.)
+  │   └─ templates/           # configuration and project file templates
   │       ├─ base/
   │       │   ├─ tsconfig.json.tpl
   │       │   └─ index.ts.tpl
@@ -33,47 +33,47 @@ new-ts-app/
   │       │   └─ sum.test.ts.tpl
   │       └─ git/
   │           └─ gitignore.tpl
-  └─ package.json             # метаинформация генератора
+  └─ package.json             # generator metadata
 ```
 
 ---
 
-## ⚙️ Возможности
+## ⚙️ Features
 
-- Создание проекта с нуля:
+- Create a project from scratch:
   - `tsconfig.json`, `src/index.ts`, `.gitignore`
 
-- Опциональные фичи (**default = YES**):
-  - **Prettier** (включая сортировку импортов через @trivago/prettier-plugin-sort-imports)
+- Optional features (**default = YES**):
+  - **Prettier** (including import sorting via @trivago/prettier-plugin-sort-imports)
   - **ESLint** (+ React + a11y)
   - **Husky + lint-staged**
   - **Commitlint** (conventional commits)
-  - **Jest** (+ ts-jest и пример `sum.ts` с тестом)
+  - **Jest** (+ ts-jest and an example `sum.ts` with a test)
 
-- Инициализация git-репозитория (по умолчанию включена)
-- Автоматическая валидация имени пакета
-- Поддержка `npm | pnpm | yarn`
-- Асинхронная установка зависимостей
-- Интерактивные вопросы или CLI-флаги
+- Git repository initialization (enabled by default)
+- Automatic package name validation
+- Supports `npm | pnpm | yarn`
+- Asynchronous dependency installation
+- Interactive prompts or CLI flags
 
 ---
 
-## 🚀 Установка
+## 🚀 Installation
 
 ```bash
-# локально (через tsx)
+# locally (via tsx)
 npx tsx src/new-ts-app.ts my-app
 
-# или установить глобально (после сборки)
+# or install globally (after build)
 npm install -g .
 new-ts-app my-app
 ```
 
 ---
 
-## 📖 Использование
+## 📖 Usage
 
-### Создание нового проекта
+### Create a new project
 
 ```bash
 new-ts-app my-app
@@ -81,22 +81,22 @@ new-ts-app my-app
 
 CLI:
 
-- спросит имя проекта (если не передано),
-- уточнит пакетный менеджер,
-- предложит включить/отключить фичи (если указан `--ask`).
+- ask for the project name (if not provided),
+- ask for a package manager,
+- offer to enable/disable features (if --ask is set).
 
-### Флаги
+### Flags
 
-- `--pm <npm|pnpm|yarn>` — выбрать пакетный менеджер (по умолчанию npm)
-- `--git / --no-git` — включить или отключить инициализацию git
-- `--no-prettier` — без Prettier
-- `--no-eslint` — без ESLint
-- `--no-husky` — без Husky и lint-staged
-- `--no-commitlint` — без Commitlint
-- `--no-jest` — без Jest
-- `--ask` — задавать интерактивные вопросы (иначе берутся дефолты)
+- `--pm <npm|pnpm|yarn>` — choose the package manager (default npm)
+- `--git / --no-git` — enable or disable git initialization
+- `--no-prettier` — without Prettier
+- `--no-eslint` — without ESLint
+- `--no-husky` — without Husky and lint-staged
+- `--no-commitlint` — without Commitlint
+- `--no-jest` — without Jest
+- `--ask` — ask interactive questions (otherwise defaults are used)
 
-### Пример
+### Example
 
 ```bash
 new-ts-app my-lib --pm pnpm --no-jest
@@ -104,67 +104,67 @@ new-ts-app my-lib --pm pnpm --no-jest
 
 ---
 
-## 🛠️ Сгенерированные скрипты (`package.json`)
+## 🛠️ Generated scripts (package.json)
 
-- `dev` — запуск через `tsx src/index.ts`
-- `build` — компиляция в `dist/`
-- `start` — запуск собранного JS
-- `format` — форматирование Prettier (если выбрано)
-- `lint` — проверка ESLint (если выбрано)
-- `test` — запуск Jest (если выбрано)
-- `prepare` — Husky (если выбрано)
+- `dev` — run via `tsx src/index.ts`
+- `build` — compile to `dist/`
+- `start` — run the built JS
+- `format` — format with Prettier (if enabled)
+- `lint` — ESLint check (if enabled)
+- `test` — run Jest (if enabled)
+- `prepare` — Husky (if enabled)
 
 ---
 
-## 📂 Шаблоны
+## 📂 Templates
 
-Все шаблоны лежат в `src/templates/` и разложены по папкам:
+All templates are located in `src/templates/` and organized by folders:
 
-- `base/` — базовые файлы (`tsconfig.json`, `index.ts`)
-- `prettier/` — конфиги Prettier
-- `eslint/` — конфиги ESLint
-- `husky/` — хуки Husky, lint-staged, Commitlint
-- `jest/` — Jest + примеры кода/тестов
-- `git/` — `.gitignore` и прочие git-связанные файлы
+- `base/` — basic files (`tsconfig.json`, `index.ts`)
+- `prettier/` — Prettier configs
+- `eslint/` — ESLint configs
+- `husky/` — Husky hooks, lint-staged, Commitlint
+- `jest/` — Jest + code/test examples
+- `git/` — `.gitignore` and other git-related files
 
 ---
 
 ## 📌 Git Commit
 
-При первой инициализации создаётся коммит вида:
+On first initialization, a commit of the form is created:
 
 ```
 chore(my-app): init on 2025-08-22
 ```
 
-где `my-app` — имя пакета, а дата подставляется автоматически.
+where `my-app` is the package name, and the date is inserted automatically.
 
 ---
 
-## 🔮 Идеи для расширения
+## 🔮 Ideas for extension
 
-- Шаблон `--template react` (автоустановка React, ReactDOM, Vite)
-- Поддержка Vitest как альтернативы Jest
-- CI-workflow для GitHub Actions
-- Авто-линт staged файлов при коммитах
-- Конфиги для Monorepo
+- `--template react` preset (auto-install React, ReactDOM, Vite)
+- Vitest support as a Jest alternative
+- CI workflow for GitHub Actions
+- Auto-lint staged files on commits
+- Configs for a monorepo
 
 ---
 
-## 👩‍💻 Для LLM
+## 👩‍💻 For LLM
 
-Это **генератор шаблонного проекта**.
+This is a **template project generator**.
 
-- Основная точка входа: `src/new-ts-app.ts`.
-- Вспомогательные функции (работа с fs, prompts, exec): `src/utils.ts`.
-- Шаблоны разложены по папкам внутри `src/templates/`:
-  - `base/` — базовые файлы проекта
-  - `prettier/` — настройки Prettier
-  - `eslint/` — настройки ESLint
-  - `husky/` — хуки Husky, lint-staged, Commitlint
-  - `jest/` — Jest и пример тестов (`sum.ts`, `sum.test.ts`)
-  - `git/` — `.gitignore` и другие git-файлы
+- Main entry point: `src/new-ts-app.ts`.
+- Helper functions (fs, prompts, exec): `src/utils.ts`.
+- Templates are organized into folders under `src/templates/`:
+  - `base/` — basic project files
+  - `prettier/` — Prettier settings
+  - `eslint/` — ESLint settings
+  - `husky/` — Husky hooks, lint-staged, Commitlint
+  - `jest/` — Jest and test examples (`sum.ts`, `sum.test.ts`)
+  - `git/` — `.gitignore` and other git-files
 
-- Генератор поддерживает выбор пакетного менеджера (`npm | pnpm | yarn`), автоматическую установку зависимостей и настройку инструментов.
-- Все дополнительные фичи включены по умолчанию, но могут быть отключены CLI-флагами (`--no-*`) или подтверждены/отклонены интерактивно (`--ask`).
-- После генерации проект готов к работе: `dev`, `build`, `start`, `format`, `lint`, `test`.
+- The generator supports choosing a package manager (`npm | pnpm | yarn`), automatic dependency installation, and tooling setup.
+- All extra features are enabled by default but can be disabled via CLI flags (`--no-*`) or confirmed/declined interactively (`--ask`).
+- After generation, the project is ready to go: `dev`, `build`, `start`, `format`, `lint`, `test`.

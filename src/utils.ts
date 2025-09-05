@@ -1,10 +1,10 @@
-import { existsSync, mkdirSync, writeFileSync, readFileSync, readdirSync } from "node:fs";
-import { spawnSync, SpawnSyncReturns, spawn } from "node:child_process";
+import { SpawnSyncReturns, spawn, spawnSync } from "node:child_process";
+import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import * as path from "node:path";
 import * as readline from "node:readline";
 import { fileURLToPath } from "node:url";
 
-// ---- __dirname в ESM ----
+// ---- __dirname in ESM ----
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
@@ -16,12 +16,12 @@ export type PackageJson = {
   scripts?: Record<string, string>;
   dependencies?: Record<string, string>;
   devDependencies?: Record<string, string>;
-  // позволим расширение структуры
+  // allow structure extension
   [key: string]: unknown;
 };
 
 // -------------------------
-// Общие утилиты
+// General utilities
 // -------------------------
 
 export function abort(msg: string): never {
@@ -29,13 +29,13 @@ export function abort(msg: string): never {
   process.exit(1);
 }
 
-/** Проверка наличия исполняемого файла в PATH */
+/** Check if an executable exists in PATH */
 export function which(cmd: string): boolean {
   const tool = process.platform === "win32" ? "where" : "which";
   return spawnSync(tool, [cmd], { stdio: "ignore" }).status === 0;
 }
 
-/** Синхронный запуск команды с отображением вывода; при ошибке — печать stderr и выход */
+/** Synchronous command run with live output; on error — print stderr and exit */
 export function run(cmd: string, args: string[], cwd?: string) {
   const res = spawnSync(cmd, args, {
     cwd,
@@ -48,7 +48,7 @@ export function run(cmd: string, args: string[], cwd?: string) {
   }
 }
 
-/** Синхронный запуск команды c захватом stdout/stderr; возвращает stdout (utf8) */
+/** Synchronous command run capturing stdout/stderr; returns stdout (utf8) */
 export function runCapture(cmd: string, args: string[], cwd?: string): string {
   const res: SpawnSyncReturns<string> = spawnSync(cmd, args, {
     cwd,
@@ -62,7 +62,7 @@ export function runCapture(cmd: string, args: string[], cwd?: string): string {
   return res.stdout ?? "";
 }
 
-/** Асинхронный запуск команды с «живым» выводом */
+/** Asynchronous command run with live output */
 export function exec(cmd: string, args: string[], cwd?: string): Promise<void> {
   return new Promise((resolve, reject) => {
     const p = spawn(cmd, args, {
@@ -79,7 +79,7 @@ export function exec(cmd: string, args: string[], cwd?: string): Promise<void> {
   });
 }
 
-/** Синхронный запуск команды, возвращает stdout/stderr */
+/** Synchronous command run, returns stdout/stderr */
 export function execSyncOut(
   cmd: string,
   args: string[],
@@ -97,7 +97,7 @@ export function execSyncOut(
   };
 }
 
-/** Запись файла в UTF-8, опционально с BOM (по умолчанию: с BOM) */
+/** Write a file in UTF-8, optionally with BOM (default: with BOM) */
 export function writeFileUtf8(filePath: string, content: string, withBOM: boolean = true) {
   const dir = path.dirname(filePath);
   if (!existsSync(dir)) {
@@ -107,18 +107,18 @@ export function writeFileUtf8(filePath: string, content: string, withBOM: boolea
   writeFileSync(filePath, (withBOM ? BOM : "") + content, { encoding: "utf8" });
 }
 
-/** Запись JSON с BOM */
+/** Write JSON with BOM */
 export function writeJson(filePath: string, obj: unknown, withBOM: boolean = false) {
   writeFileUtf8(filePath, JSON.stringify(obj, null, 2), withBOM);
 }
 
-/** Чтение JSON с типизацией */
+/** Read JSON with typing */
 export function readJson<T = unknown>(filePath: string): T {
   const raw = readFileSync(filePath, "utf8");
   return JSON.parse(raw) as T;
 }
 
-/** Универсальный апдейтер JSON-файла */
+/** Generic JSON-file updater */
 export async function updateJsonFile<T extends object>(
   filePath: string,
   updater: (obj: T) => void | Promise<void>,
@@ -128,7 +128,7 @@ export async function updateJsonFile<T extends object>(
   writeJson(filePath, obj);
 }
 
-/** Апдейтер package.json по cwd */
+/** package.json updater by cwd */
 export async function updatePkg(
   cwd: string,
   updater: (pkg: PackageJson) => void | Promise<void>,
@@ -138,44 +138,44 @@ export async function updatePkg(
 }
 
 /**
- * Гарантирует, что каталог подходит под условие и создан.
- * По умолчанию — как раньше: каталог не должен существовать.
+ * Ensures the directory fits the condition and is created.
+ * By default (as before): the directory must not exist.
  * options:
- *  - allowExistingEmpty: разрешить существование пустой папки.
+ *  - allowExistingEmpty: allow an existing empty folder.
  */
 export function ensureEmptyDir(dir: string, options: { allowExistingEmpty?: boolean } = {}) {
   if (existsSync(dir)) {
     if (options.allowExistingEmpty) {
       const entries = readdirSync(dir);
       if (entries.length > 0) {
-        abort(`Папка '${dir}' уже существует и не пуста.`);
+        abort(`Directory '${dir}' already exists and is not empty.`);
       }
     } else {
-      abort(`Папка '${dir}' уже существует.`);
+      abort(`Directory '${dir}' already exists.`);
     }
   }
   mkdirSync(dir, { recursive: true });
 }
 
 /**
- * Читает текст шаблона из папки templates.
- * По умолчанию ищет относительно текущего файла (utils.ts -> ../templates).
- * Можно передать baseDir, если шаблоны лежат рядом с основным CLI или в другом месте.
+ * Reads a template text from the templates folder.
+ * By default, looks relative to the current file (utils.ts -> ../templates).
+ * You can pass baseDir if templates are next to the main CLI or elsewhere.
  */
 export function readTemplate(name: string, baseDir?: string): string {
   const root = baseDir ?? __dirname;
   const tplPath = path.join(root, "templates", name);
   if (!existsSync(tplPath)) {
-    abort(`Шаблон не найден: ${tplPath}`);
+    abort(`Template not found: ${tplPath}`);
   }
   return readFileSync(tplPath, "utf8");
 }
 
 // -------------------------
-// Промпты (readline)
+// Prompts (readline)
 // -------------------------
 
-/** Вопрос в консоли, возвращает строку (обрезает пробелы) */
+/** Console question, returns a string (trimmed) */
 export function rlQuestion(query: string): Promise<string> {
   const rl = readline.createInterface({
     input: process.stdin,
@@ -190,10 +190,10 @@ export function rlQuestion(query: string): Promise<string> {
 }
 
 // -------------------------
-// Имя npm-пакета
+// npm package name
 // -------------------------
 
-/** Нормализация имени npm-пакета (без scope) */
+/** Normalize npm package name (without scope) */
 export function normalizePkgName(input: string): string {
   const trimmed = input.trim().toLowerCase().replace(/\s+/g, "-");
   const cleaned = trimmed.replace(/[^a-z0-9-_]/g, "-").replace(/-+/g, "-");
@@ -201,15 +201,15 @@ export function normalizePkgName(input: string): string {
   return normalized || "my-app";
 }
 
-/** Простая валидация имени npm-пакета (без scope) */
+/** Simple validation of an npm package name (without scope) */
 export function validatePkgNameOrDie(name: string) {
   const ok = /^[a-z0-9][a-z0-9-_]*$/.test(name);
   if (!ok) {
     abort(
-      `Недопустимое имя пакета "${name}". Разрешены маленькие латинские буквы, цифры, дефис и подчёркивание, не начинай с символа.`,
+      `Invalid package name "${name}". Allowed: lowercase letters, digits, hyphen and underscore; do not start with a symbol.`,
     );
   }
 }
 
-// (Необязательно, но удобно реэкспортировать путь к utils)
+// (Optional, but convenient to re-export utils path)
 export { __filename, __dirname };
