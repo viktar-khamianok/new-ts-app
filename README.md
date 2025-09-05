@@ -44,7 +44,7 @@ new-ts-app/
   - `tsconfig.json`, `src/index.ts`, `.gitignore`
 
 - Опциональные фичи (**default = YES**):
-  - **Prettier**
+  - **Prettier** (включая сортировку импортов через @trivago/prettier-plugin-sort-imports)
   - **ESLint** (+ React + a11y)
   - **Husky + lint-staged**
   - **Commitlint** (conventional commits)

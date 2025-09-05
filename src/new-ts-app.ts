@@ -1,24 +1,23 @@
 #!/usr/bin/env node
 // Bootstrap TS ESM проекта с интерактивными вопросами и шаблонами из ./templates.
 // Фичи (все default: Yes): Prettier, ESLint(+react,a11y), Husky+lint-staged, Commitlint, Jest.
-
 import { Command } from "commander";
+import { existsSync, mkdirSync } from "node:fs";
 import * as path from "node:path";
-import { mkdirSync, existsSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
 import {
-  rlQuestion,
-  which,
-  ensureEmptyDir,
-  writeFileUtf8,
   abort,
-  readTemplate,
+  ensureEmptyDir,
   exec,
   execSyncOut,
-  updatePkg,
   normalizePkgName,
+  readTemplate,
+  rlQuestion,
+  updatePkg,
   validatePkgNameOrDie,
+  which,
+  writeFileUtf8,
 } from "./utils.js";
 
 type Pm = "npm" | "pnpm" | "yarn";
@@ -298,7 +297,7 @@ function hasAnythingToCommit(cwd: string): boolean {
 
 async function setupPrettier(pm: Pm, cwd: string) {
   console.log("\n• Устанавливаю Prettier...");
-  await pmAdd(pm, ["prettier"], cwd, true);
+  await pmAdd(pm, ["prettier", "@trivago/prettier-plugin-sort-imports"], cwd, true);
 
   writeFileUtf8(
     path.join(cwd, ".prettierrc.json"),
